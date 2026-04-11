@@ -1,0 +1,530 @@
+/* ============================================
+   Livestock Disease Detection Dashboard Styles
+   ============================================ */
+
+:root {
+    --primary-color: #007bff;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --dark-color: #343a40;
+    --light-color: #f8f9fa;
+    --border-radius: 8px;
+    --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* ============================================
+   Navigation Bar
+   ============================================ */
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 1rem 0 !important;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand i {
+    color: #ff6b6b;
+    margin-right: 8px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* ============================================
+   Statistics Cards
+   ============================================ */
+
+.stat-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    border-left: 5px solid transparent;
+    cursor: pointer;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.stat-icon.total {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-left-color: #667eea;
+}
+
+.stat-icon.normal {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border-left-color: #28a745;
+}
+
+.stat-icon.abnormal {
+    background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+    border-left-color: #dc3545;
+}
+
+.stat-icon.health {
+    background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+    border-left-color: #17a2b8;
+}
+
+.stat-content h5 {
+    font-size: 0.9rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.stat-content h2 {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+/* ============================================
+   Alerts
+   ============================================ */
+
+.alert-danger {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    border-left: 5px solid #dc3545;
+    border-radius: var(--border-radius);
+    animation: slideInDown 0.5s ease;
+}
+
+.alert-danger i {
+    color: #dc3545;
+    font-size: 1.5rem;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   Controls & Buttons
+   ============================================ */
+
+.btn-group {
+    background: white;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.btn-outline-primary {
+    border-color: #007bff;
+    color: #007bff;
+    transition: var(--transition);
+}
+
+.btn-outline-primary:hover {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-check:checked + .btn {
+    background-color: currentColor;
+    border-color: currentColor;
+    color: white !important;
+}
+
+/* ============================================
+   Form Controls
+   ============================================ */
+
+.form-control,
+.form-select {
+    border-radius: var(--border-radius);
+    border: 1px solid #ddd;
+    padding: 0.75rem 1rem;
+    transition: var(--transition);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* ============================================
+   Table Styles
+   ============================================ */
+
+.table-responsive {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead.table-dark {
+    background-color: var(--dark-color);
+}
+
+.table-hover tbody tr {
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+.animal-row.row-abnormal {
+    background-color: #fff5f5;
+    border-left: 4px solid #dc3545;
+}
+
+.animal-row.row-abnormal:hover {
+    background-color: #ffe6e6;
+}
+
+.table td {
+    vertical-align: middle;
+    padding: 1rem;
+}
+
+.table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    color: white;
+}
+
+/* ============================================
+   Health Index Progress Bar
+   ============================================ */
+
+.health-index-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.progress {
+    background-color: #e9ecef;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: var(--transition);
+    font-weight: bold;
+    font-size: 0.75rem;
+    line-height: 20px;
+}
+
+.progress-bar.bg-success {
+    background-color: #28a745 !important;
+}
+
+.progress-bar.bg-warning {
+    background-color: #ffc107 !important;
+    color: black;
+}
+
+.progress-bar.bg-danger {
+    background-color: #dc3545 !important;
+}
+
+/* ============================================
+   Badges
+   ============================================ */
+
+.badge {
+    padding: 0.5rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.badge.bg-success {
+    background-color: #d4edda !important;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.badge.bg-danger {
+    background-color: #f8d7da !important;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.badge.bg-warning {
+    background-color: #fff3cd !important;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+
+.btn {
+    border-radius: var(--border-radius);
+    padding: 0.5rem 1rem;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.btn-sm {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+.btn-info {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+    color: white;
+}
+
+.btn-info:hover {
+    background-color: #138496;
+    border-color: #117a8b;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(23, 162, 184, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* ============================================
+   Modal
+   ============================================ */
+
+.modal-header {
+    background-color: var(--dark-color);
+    color: white;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+.modal-content {
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.metric-card {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    border: 1px solid #e9ecef;
+}
+
+.metric-card h5 {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+footer {
+    padding: 2rem 0;
+    border-top: 1px solid #e9ecef;
+    background-color: white;
+    border-radius: var(--border-radius);
+}
+
+footer h5 {
+    font-weight: bold;
+    color: var(--dark-color);
+    margin-bottom: 1rem;
+}
+
+footer small {
+    font-size: 0.85rem;
+}
+
+/* ============================================
+   No Data Message
+   ============================================ */
+
+#no-data-message {
+    padding: 3rem 1rem;
+    border-radius: var(--border-radius);
+    background-color: #e7f3ff;
+    color: #004085;
+    border: 2px dashed #0056b3;
+}
+
+#no-data-message i {
+    margin-right: 0.5rem;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 768px) {
+    .stat-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+
+    .stat-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .btn-group {
+        flex-direction: column;
+    }
+
+    .btn-group button,
+    .btn-group label {
+        width: 100%;
+    }
+
+    .table {
+        font-size: 0.9rem;
+    }
+
+    .table td,
+    .table th {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .health-index-container {
+        gap: 0.25rem;
+    }
+
+    .progress {
+        height: 15px;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container-fluid {
+        padding: 1rem !important;
+    }
+
+    .stat-card {
+        margin-bottom: 1rem;
+    }
+
+    .btn-info {
+        width: 100%;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .badge {
+        font-size: 0.75rem;
+    }
+}
+
+/* ============================================
+   Loading Animation
+   ============================================ */
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.fa-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    .navbar,
+    .btn-group,
+    #alerts-section,
+    footer {
+        display: none;
+    }
+
+    .table-responsive {
+        box-shadow: none;
+    }
+
+    .animal-row.row-abnormal {
+        background-color: #fff !important;
+        border: 2px solid #dc3545;
+    }
+}

@@ -1,0 +1,4 @@
+farm_id,latitude,longitude,disease_detected
+1,22.310,73.210,Yes
+2,22.315,73.205,No
+3,22.320,73.215,Yes

@@ -1,0 +1,43 @@
+# Virtual environments
+venv/
+.env/
+
+# Node modules
+node_modules/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Model files (generated)
+models/*.pkl
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and temp files
+*.log
+flask_run.log
+run_log.txt
+run_output.txt
+output.txt
+error.txt
+test.txt
+test_out.txt
+trace.txt
+_output*.txt
+git_log_temp.txt
+_git_*
+_dir_*
+_status.txt
+_remote.txt
+_test_commit.txt
+
+# Cache
+cache/
